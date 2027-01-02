@@ -195,8 +195,10 @@ cd ../backend && .venv/bin/uvicorn app.main:app --port 8000
 extractive answers and hashing embeddings. Tests need no API keys, downloaded models
 or running services. Dependency installation requires network access on a fresh runner.
 
-The [backend workflow](.github/workflows/backend-tests.yml) runs `pip check` and
-the same tests on Python 3.12 for pull requests and pushes to `master`.
+The [CI workflow](.github/workflows/backend-tests.yml) runs the offline backend tests,
+`pip check` and `pip-audit` on Python 3.12, alongside a clean frontend build and
+`npm audit` on Node.js 22, for pull requests and pushes to `master`. Dependency
+audit findings fail their respective jobs.
 
 **UI dev mode:** `cd frontend && npm run dev` → http://localhost:5173.
 
