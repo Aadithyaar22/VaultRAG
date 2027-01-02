@@ -190,7 +190,15 @@ cd ../backend && .venv/bin/uvicorn app.main:app --port 8000
 
 **Demo identities** (synthetic data; password `demo-pass` for local demos): `alice` (employee) · `hannah` (HR) · `frank` (finance) · `leo` (legal) · `maya` (HR + finance, personally denied one memo) · `adam` (administrator — manages, cannot read).
 
-**Run the tests:** `cd backend && .venv/bin/python -m pytest -q` &nbsp;→&nbsp; 42 pass. &nbsp; **UI dev mode:** `cd frontend && npm run dev` → http://localhost:5173.
+**Backend tests.** From the repository root after installing the backend dependencies, run
+`cd backend && .venv/bin/python -m pytest -q`. The fixtures use in-memory SQLite,
+extractive answers and hashing embeddings. Tests need no API keys, downloaded models
+or running services. Dependency installation requires network access on a fresh runner.
+
+The [backend workflow](.github/workflows/backend-tests.yml) runs `pip check` and
+the same tests on Python 3.12 for pull requests and pushes to `master`.
+
+**UI dev mode:** `cd frontend && npm run dev` → http://localhost:5173.
 
 **Choose how the AI answers** in `.env`: `openai_compatible` (default; needs `LLM_API_KEY`) · `extractive` (offline, non-generative, clearly labelled) · with no key you get an explicit error — **it never invents an answer**.
 
